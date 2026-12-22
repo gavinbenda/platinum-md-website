@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Platinum-MD - Transfer music and manage your MiniDiscs</title>
+  <meta name="description" content="A free app for getting audio files onto NetMD and Hi-MD devices, and for managing what’s already on the disc. For Mac, Windows and Linux.">
+  <link rel="canonical" href="https://platinum-md.app/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Platinum-MD">
+  <meta property="og:url" content="https://platinum-md.app/">
+  <meta property="og:title" content="Platinum-MD - Transfer music and manage your MiniDiscs">
+  <meta property="og:description" content="A free app for getting audio files onto NetMD and Hi-MD devices, and for managing what’s already on the disc. For Mac, Windows and Linux.">
+  <meta property="og:image" content="https://platinum-md.app/img/og.png">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="640">
+  <meta property="og:image:alt" content="The Platinum-MD app transferring an album to a MiniDisc">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#020d16">
+  <link rel="icon" href="/favicon.ico?v=2" sizes="any">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;display=swap">
+  <link rel="stylesheet" href="style.css?v=2">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Platinum-MD",
+    "url": "https://platinum-md.app/",
+    "image": "https://platinum-md.app/img/og.png",
+    "description": "A free app for getting audio files onto NetMD and Hi-MD devices, and for managing what’s already on the disc.",
+    "applicationCategory": "MultimediaApplication",
+    "operatingSystem": "macOS, Windows, Linux",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "sameAs": "https://github.com/gavinbenda/platinum-md"
+  }
+  </script>
+  <script>
+    // Works out which download button to show, before the page draws. Without JavaScript you get the Mac one.
+    (function () {
+      var root = document.documentElement
+      var ua = navigator.userAgent
+      // iPads say they're Macs, but Macs don't have touchscreens
+      var mobile = /Android|iPhone|iPad|iPod|Mobile/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)
+      var os = mobile ? 'other'
+        : /Windows/.test(ua) ? 'windows'
+          : /Macintosh/.test(ua) ? 'mac'
+            : /Linux/.test(ua) ? 'linux' : 'other'
+      root.dataset.os = os
+      // Chrome can tell Intel Macs apart, Safari and Firefox can't
+      if (os === 'mac' && navigator.userAgentData && navigator.userAgentData.getHighEntropyValues) {
+        navigator.userAgentData.getHighEntropyValues(['architecture']).then(function (info) {
+          if (info.architecture === 'x86') { root.dataset.os = 'mac-intel' }
+        }).catch(function () {})
+      }
+    })()
+  </script>
+  <script type="module" src="downloads.js?v=2"></script>
+</head>
+<body>
+  <!-- Icons from Font Awesome Free, https://fontawesome.com/license/free -->
+  <svg class="sprite" aria-hidden="true"><defs>
+    <path id="apple" d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/>
+    <path id="windows" d="M0 93.7l183.6-25.3v177.4H0V93.7zm0 324.6l183.6 25.3V268.4H0v149.9zm203.8 28L448 480V268.4H203.8v177.9zm0-380.6v180.1H448V32L203.8 65.7z"/>
+    <path id="linux" d="M220.8 123.3c1 .5 1.8 1.7 3 1.7 1.1 0 2.8-.4 2.9-1.5.2-1.4-1.9-2.3-3.2-2.9-1.7-.7-3.9-1-5.5-.1-.4.2-.8.7-.6 1.1.3 1.3 2.3 1.1 3.4 1.7zm-21.9 1.7c1.2 0 2-1.2 3-1.7 1.1-.6 3.1-.4 3.5-1.6.2-.4-.2-.9-.6-1.1-1.6-.9-3.8-.6-5.5.1-1.3.6-3.4 1.5-3.2 2.9.1 1 1.8 1.5 2.8 1.4zM420 403.8c-3.6-4-5.3-11.6-7.2-19.7-1.8-8.1-3.9-16.8-10.5-22.4-1.3-1.1-2.6-2.1-4-2.9-1.3-.8-2.7-1.5-4.1-2 9.2-27.3 5.6-54.5-3.7-79.1-11.4-30.1-31.3-56.4-46.5-74.4-17.1-21.5-33.7-41.9-33.4-72C311.1 85.4 315.7.1 234.8 0 132.4-.2 158 103.4 156.9 135.2c-1.7 23.4-6.4 41.8-22.5 64.7-18.9 22.5-45.5 58.8-58.1 96.7-6 17.9-8.8 36.1-6.2 53.3-6.5 5.8-11.4 14.7-16.6 20.2-4.2 4.3-10.3 5.9-17 8.3s-14 6-18.5 14.5c-2.1 3.9-2.8 8.1-2.8 12.4 0 3.9.6 7.9 1.2 11.8 1.2 8.1 2.5 15.7.8 20.8-5.2 14.4-5.9 24.4-2.2 31.7 3.8 7.3 11.4 10.5 20.1 12.3 17.3 3.6 40.8 2.7 59.3 12.5 19.8 10.4 39.9 14.1 55.9 10.4 11.6-2.6 21.1-9.6 25.9-20.2 12.5-.1 26.3-5.4 48.3-6.6 14.9-1.2 33.6 5.3 55.1 4.1.6 2.3 1.4 4.6 2.5 6.7v.1c8.3 16.7 23.8 24.3 40.3 23 16.6-1.3 34.1-11 48.3-27.9 13.6-16.4 36-23.2 50.9-32.2 7.4-4.5 13.4-10.1 13.9-18.3.4-8.2-4.4-17.3-15.5-29.7zM223.7 87.3c9.8-22.2 34.2-21.8 44-.4 6.5 14.2 3.6 30.9-4.3 40.4-1.6-.8-5.9-2.6-12.6-4.9 1.1-1.2 3.1-2.7 3.9-4.6 4.8-11.8-.2-27-9.1-27.3-7.3-.5-13.9 10.8-11.8 23-4.1-2-9.4-3.5-13-4.4-1-6.9-.3-14.6 2.9-21.8zM183 75.8c10.1 0 20.8 14.2 19.1 33.5-3.5 1-7.1 2.5-10.2 4.6 1.2-8.9-3.3-20.1-9.6-19.6-8.4.7-9.8 21.2-1.8 28.1 1 .8 1.9-.2-5.9 5.5-15.6-14.6-10.5-52.1 8.4-52.1zm-13.6 60.7c6.2-4.6 13.6-10 14.1-10.5 4.7-4.4 13.5-14.2 27.9-14.2 7.1 0 15.6 2.3 25.9 8.9 6.3 4.1 11.3 4.4 22.6 9.3 8.4 3.5 13.7 9.7 10.5 18.2-2.6 7.1-11 14.4-22.7 18.1-11.1 3.6-19.8 16-38.2 14.9-3.9-.2-7-1-9.6-2.1-8-3.5-12.2-10.4-20-15-8.6-4.8-13.2-10.4-14.7-15.3-1.4-4.9 0-9 4.2-12.3zm3.3 334c-2.7 35.1-43.9 34.4-75.3 18-29.9-15.8-68.6-6.5-76.5-21.9-2.4-4.7-2.4-12.7 2.6-26.4v-.2c2.4-7.6.6-16-.6-23.9-1.2-7.8-1.8-15 .9-20 3.5-6.7 8.5-9.1 14.8-11.3 10.3-3.7 11.8-3.4 19.6-9.9 5.5-5.7 9.5-12.9 14.3-18 5.1-5.5 10-8.1 17.7-6.9 8.1 1.2 15.1 6.8 21.9 16l19.6 35.6c9.5 19.9 43.1 48.4 41 68.9zm-1.4-25.9c-4.1-6.6-9.6-13.6-14.4-19.6 7.1 0 14.2-2.2 16.7-8.9 2.3-6.2 0-14.9-7.4-24.9-13.5-18.2-38.3-32.5-38.3-32.5-13.5-8.4-21.1-18.7-24.6-29.9s-3-23.3-.3-35.2c5.2-22.9 18.6-45.2 27.2-59.2 2.3-1.7.8 3.2-8.7 20.8-8.5 16.1-24.4 53.3-2.6 82.4.6-20.7 5.5-41.8 13.8-61.5 12-27.4 37.3-74.9 39.3-112.7 1.1.8 4.6 3.2 6.2 4.1 4.6 2.7 8.1 6.7 12.6 10.3 12.4 10 28.5 9.2 42.4 1.2 6.2-3.5 11.2-7.5 15.9-9 9.9-3.1 17.8-8.6 22.3-15 7.7 30.4 25.7 74.3 37.2 95.7 6.1 11.4 18.3 35.5 23.6 64.6 3.3-.1 7 .4 10.9 1.4 13.8-35.7-11.7-74.2-23.3-84.9-4.7-4.6-4.9-6.6-2.6-6.5 12.6 11.2 29.2 33.7 35.2 59 2.8 11.6 3.3 23.7.4 35.7 16.4 6.8 35.9 17.9 30.7 34.8-2.2-.1-3.2 0-4.2 0 3.2-10.1-3.9-17.6-22.8-26.1-19.6-8.6-36-8.6-38.3 12.5-12.1 4.2-18.3 14.7-21.4 27.3-2.8 11.2-3.6 24.7-4.4 39.9-.5 7.7-3.6 18-6.8 29-32.1 22.9-76.7 32.9-114.3 7.2zm257.4-11.5c-.9 16.8-41.2 19.9-63.2 46.5-13.2 15.7-29.4 24.4-43.6 25.5s-26.5-4.8-33.7-19.3c-4.7-11.1-2.4-23.1 1.1-36.3 3.7-14.2 9.2-28.8 9.9-40.6.8-15.2 1.7-28.5 4.2-38.7 2.6-10.3 6.6-17.2 13.7-21.1.3-.2.7-.3 1-.5.8 13.2 7.3 26.6 18.8 29.5 12.6 3.3 30.7-7.5 38.4-16.3 9-.3 15.7-.9 22.6 5.1 9.9 8.5 7.1 30.3 17.1 41.6 10.6 11.6 14 19.5 13.7 24.6zM173.3 148.7c2 1.9 4.7 4.5 8 7.1 6.6 5.2 15.8 10.6 27.3 10.6 11.6 0 22.5-5.9 31.8-10.8 4.9-2.6 10.9-7 14.8-10.4s5.9-6.3 3.1-6.6-2.6 2.6-6 5.1c-4.4 3.2-9.7 7.4-13.9 9.8-7.4 4.2-19.5 10.2-29.9 10.2s-18.7-4.8-24.9-9.7c-3.1-2.5-5.7-5-7.7-6.9-1.5-1.4-1.9-4.6-4.3-4.9-1.4-.1-1.8 3.7 1.7 6.5z"/>
+    <path id="github" d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/>
+    <path id="folder-open" d="M88.7 223.8L0 375.8 0 96C0 60.7 28.7 32 64 32l117.5 0c17 0 33.3 6.7 45.3 18.7l26.5 26.5c12 12 28.3 18.7 45.3 18.7L416 96c35.3 0 64 28.7 64 64l0 32-336 0c-22.8 0-43.8 12.1-55.3 31.8zm27.6 16.1C122.1 230 132.6 224 144 224l400 0c11.5 0 22 6.1 27.7 16.1s5.7 22.2-.1 32.1l-112 192C453.9 474 443.4 480 432 480L32 480c-11.5 0-22-6.1-27.7-16.1s-5.7-22.2 .1-32.1l112-192z"/>
+    <path id="compact-disc" d="M0 256a256 256 0 1 1 512 0A256 256 0 1 1 0 256zm256 32a32 32 0 1 1 0-64 32 32 0 1 1 0 64zm-96-32a96 96 0 1 0 192 0 96 96 0 1 0 -192 0zM96 240c0-35 17.5-71.1 45.2-98.8S205 96 240 96c8.8 0 16-7.2 16-16s-7.2-16-16-16c-45.4 0-89.2 22.3-121.5 54.5S64 194.6 64 240c0 8.8 7.2 16 16 16s16-7.2 16-16z"/>
+    <path id="server" d="M64 32C28.7 32 0 60.7 0 96l0 64c0 35.3 28.7 64 64 64l384 0c35.3 0 64-28.7 64-64l0-64c0-35.3-28.7-64-64-64L64 32zm280 72a24 24 0 1 1 0 48 24 24 0 1 1 0-48zm48 24a24 24 0 1 1 48 0 24 24 0 1 1 -48 0zM64 288c-35.3 0-64 28.7-64 64l0 64c0 35.3 28.7 64 64 64l384 0c35.3 0 64-28.7 64-64l0-64c0-35.3-28.7-64-64-64L64 288zm280 72a24 24 0 1 1 0 48 24 24 0 1 1 0-48zm56 24a24 24 0 1 1 48 0 24 24 0 1 1 -48 0z"/>
+    <path id="check" d="M438.6 105.4c12.5 12.5 12.5 32.8 0 45.3l-256 256c-12.5 12.5-32.8 12.5-45.3 0l-128-128c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0L160 338.7 393.4 105.4c12.5-12.5 32.8-12.5 45.3 0z"/>
+    <path id="music" d="M499.1 6.3c8.1 6 12.9 15.6 12.9 25.7l0 72 0 264c0 44.2-43 80-96 80s-96-35.8-96-80s43-80 96-80c11.2 0 22 1.6 32 4.6L448 147 192 223.8 192 432c0 44.2-43 80-96 80s-96-35.8-96-80s43-80 96-80c11.2 0 22 1.6 32 4.6L128 200l0-72c0-14.1 9.3-26.6 22.8-30.7l320-96c9.7-2.9 20.2-1.1 28.3 5z"/>
+    <path id="download" d="M288 32c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 242.7-73.4-73.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l128 128c12.5 12.5 32.8 12.5 45.3 0l128-128c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L288 274.7 288 32zM64 352c-35.3 0-64 28.7-64 64l0 32c0 35.3 28.7 64 64 64l384 0c35.3 0 64-28.7 64-64l0-32c0-35.3-28.7-64-64-64l-101.5 0-45.3 45.3c-25 25-65.5 25-90.5 0L165.5 352 64 352zm368 56a24 24 0 1 1 0 48 24 24 0 1 1 0-48z"/>
+    <path id="list-ol" d="M24 56c0-13.3 10.7-24 24-24l32 0c13.3 0 24 10.7 24 24l0 120 16 0c13.3 0 24 10.7 24 24s-10.7 24-24 24l-80 0c-13.3 0-24-10.7-24-24s10.7-24 24-24l16 0 0-96-8 0C34.7 80 24 69.3 24 56zM86.7 341.2c-6.5-7.4-18.3-6.9-24 1.2L51.5 357.9c-7.7 10.8-22.7 13.3-33.5 5.6s-13.3-22.7-5.6-33.5l11.1-15.6c23.7-33.2 72.3-35.6 99.2-4.9c21.3 24.4 20.8 60.9-1.1 84.7L86.8 432l33.2 0c13.3 0 24 10.7 24 24s-10.7 24-24 24l-88 0c-9.5 0-18.2-5.6-22-14.4s-2.1-18.9 4.3-25.9l72-78c5.3-5.8 5.4-14.6 .3-20.5zM224 64l256 0c17.7 0 32 14.3 32 32s-14.3 32-32 32l-256 0c-17.7 0-32-14.3-32-32s14.3-32 32-32zm0 160l256 0c17.7 0 32 14.3 32 32s-14.3 32-32 32l-256 0c-17.7 0-32-14.3-32-32s14.3-32 32-32zm0 160l256 0c17.7 0 32 14.3 32 32s-14.3 32-32 32l-256 0c-17.7 0-32-14.3-32-32s14.3-32 32-32z"/>
+    <path id="bug" d="M256 0c53 0 96 43 96 96l0 3.6c0 15.7-12.7 28.4-28.4 28.4l-135.1 0c-15.7 0-28.4-12.7-28.4-28.4l0-3.6c0-53 43-96 96-96zM41.4 105.4c12.5-12.5 32.8-12.5 45.3 0l64 64c.7 .7 1.3 1.4 1.9 2.1c14.2-7.3 30.4-11.4 47.5-11.4l112 0c17.1 0 33.2 4.1 47.5 11.4c.6-.7 1.2-1.4 1.9-2.1l64-64c12.5-12.5 32.8-12.5 45.3 0s12.5 32.8 0 45.3l-64 64c-.7 .7-1.4 1.3-2.1 1.9c6.2 12 10.1 25.3 11.1 39.5l64.3 0c17.7 0 32 14.3 32 32s-14.3 32-32 32l-64 0c0 24.6-5.5 47.8-15.4 68.6c2.2 1.3 4.2 2.9 6 4.8l64 64c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0l-63.1-63.1c-24.5 21.8-55.8 36.2-90.3 39.6L272 240c0-8.8-7.2-16-16-16s-16 7.2-16 16l0 239.2c-34.5-3.4-65.8-17.8-90.3-39.6L86.6 502.6c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3l64-64c1.9-1.9 3.9-3.4 6-4.8C101.5 367.8 96 344.6 96 320l-64 0c-17.7 0-32-14.3-32-32s14.3-32 32-32l64.3 0c1.1-14.1 5-27.5 11.1-39.5c-.7-.6-1.4-1.2-2.1-1.9l-64-64c-12.5-12.5-12.5-32.8 0-45.3z"/>
+    <path id="mug-hot" d="M88 0C74.7 0 64 10.7 64 24c0 38.9 23.4 59.4 39.1 73.1l1.1 1C120.5 112.3 128 119.9 128 136c0 13.3 10.7 24 24 24s24-10.7 24-24c0-38.9-23.4-59.4-39.1-73.1l-1.1-1C119.5 47.7 112 40.1 112 24c0-13.3-10.7-24-24-24zM32 192c-17.7 0-32 14.3-32 32L0 416c0 53 43 96 96 96l192 0c53 0 96-43 96-96l16 0c61.9 0 112-50.1 112-112s-50.1-112-112-112l-48 0L32 192zm352 64l16 0c26.5 0 48 21.5 48 48s-21.5 48-48 48l-16 0 0-96zM224 24c0-13.3-10.7-24-24-24s-24 10.7-24 24c0 38.9 23.4 59.4 39.1 73.1l1.1 1C232.5 112.3 240 119.9 240 136c0 13.3 10.7 24 24 24s24-10.7 24-24c0-38.9-23.4-59.4-39.1-73.1l-1.1-1C231.5 47.7 224 40.1 224 24z"/>
+  </defs></svg>
+
+  <div class="hero" id="top">
+    <header class="wrap top">
+      <a href="#top"><img src="img/logo.svg" width="150" height="29" alt="Platinum-MD"></a>
+      <nav>
+        <a class="wide" href="#features">Features</a>
+        <a href="#download">Download</a>
+        <a href="https://github.com/gavinbenda/platinum-md"><svg class="icon" viewBox="0 0 496 512" aria-hidden="true"><use href="#github"/></svg>GitHub</a>
+      </nav>
+    </header>
+
+    <div class="wrap intro">
+      <img src="img/icon.webp" width="136" height="136" alt="">
+      <h1>Transfer music and manage your MiniDiscs</h1>
+      <p>Platinum-MD is a free app for getting audio files onto NetMD and Hi-MD devices, and for managing what’s already on the disc.</p>
+      <div class="actions">
+        <a class="btn main mac" data-file="mac-arm" href="https://github.com/gavinbenda/platinum-md/releases/download/v2.0.0-alpha.4/Platinum-MD-2.0.0-alpha.4-mac-apple-silicon.dmg"><svg class="icon" viewBox="0 0 384 512" aria-hidden="true"><use href="#apple"/></svg>Download for Mac</a>
+        <a class="btn main mac-intel" data-file="mac-intel" href="https://github.com/gavinbenda/platinum-md/releases/download/v2.0.0-alpha.4/Platinum-MD-2.0.0-alpha.4-mac-intel.dmg"><svg class="icon" viewBox="0 0 384 512" aria-hidden="true"><use href="#apple"/></svg>Download for Intel Mac</a>
+        <a class="btn main windows" data-file="windows" href="https://github.com/gavinbenda/platinum-md/releases/download/v2.0.0-alpha.4/Platinum-MD-2.0.0-alpha.4-windows-setup.exe"><svg class="icon" viewBox="0 0 448 512" aria-hidden="true"><use href="#windows"/></svg>Download for Windows</a>
+        <a class="btn main linux" data-file="appimage" href="https://github.com/gavinbenda/platinum-md/releases/download/v2.0.0-alpha.4/Platinum-MD-2.0.0-alpha.4-linux.AppImage"><svg class="icon" viewBox="0 0 448 512" aria-hidden="true"><use href="#linux"/></svg>Download for Linux</a>
+        <a class="btn main other" href="#download"><svg class="icon" viewBox="0 0 512 512" aria-hidden="true"><use href="#download"/></svg>See downloads</a>
+        <a class="btn outline" href="https://github.com/gavinbenda/platinum-md"><svg class="icon" viewBox="0 0 496 512" aria-hidden="true"><use href="#github"/></svg>View on GitHub</a>
+      </div>
+      <div class="others">
+        <span class="version">Version <span data-version="button">2.0.0-alpha.4</span></span>
+        <a class="deb" data-file="deb" href="https://github.com/gavinbenda/platinum-md/releases/download/v2.0.0-alpha.4/Platinum-MD-2.0.0-alpha.4-linux.deb"><svg class="icon" viewBox="0 0 448 512" aria-hidden="true"><use href="#linux"/></svg>Linux .deb</a>
+        <a class="mac" data-file="mac-arm" href="https://github.com/gavinbenda/platinum-md/releases/download/v2.0.0-alpha.4/Platinum-MD-2.0.0-alpha.4-mac-apple-silicon.dmg"><svg class="icon" viewBox="0 0 384 512" aria-hidden="true"><use href="#apple"/></svg>Mac</a>
+        <a class="mac-intel" data-file="mac-intel" href="https://github.com/gavinbenda/platinum-md/releases/download/v2.0.0-alpha.4/Platinum-MD-2.0.0-alpha.4-mac-intel.dmg"><svg class="icon" viewBox="0 0 384 512" aria-hidden="true"><use href="#apple"/></svg>Intel Mac</a>
+        <a class="windows" data-file="windows" href="https://github.com/gavinbenda/platinum-md/releases/download/v2.0.0-alpha.4/Platinum-MD-2.0.0-alpha.4-windows-setup.exe"><svg class="icon" viewBox="0 0 448 512" aria-hidden="true"><use href="#windows"/></svg>Windows</a>
+        <a class="linux" href="#download"><svg class="icon" viewBox="0 0 448 512" aria-hidden="true"><use href="#linux"/></svg>Linux</a>
+      </div>
+    </div>
+
+    <div class="wrap">
+      <img class="window" src="img/app.webp" width="2800" height="1700" alt="Platinum-MD transferring an album to a Sony MZ-RH1, with the files on the left and the disc on the right">
+    </div>
+  </div>
+
+  <main>
+    <section class="wrap features" id="features" aria-label="Features">
+      <div class="files">
+        <div class="shot"><img src="img/files.webp" width="1248" height="930" loading="lazy" alt="An album in the file panel, partway through a transfer"></div>
+        <h3>Works with most audio files</h3>
+        <p>FLAC, MP3 and almost anything else, it’ll convert them for you. You can also rip a CD, or pick an album from your Plex server.</p>
+        <ul class="sources">
+          <li><svg class="icon" viewBox="0 0 576 512" aria-hidden="true"><use href="#folder-open"/></svg>Files and folders</li>
+          <li><svg class="icon" viewBox="0 0 512 512" aria-hidden="true"><use href="#compact-disc"/></svg>Audio CDs</li>
+          <li><svg class="icon" viewBox="0 0 512 512" aria-hidden="true"><use href="#server"/></svg>Plex</li>
+        </ul>
+      </div>
+      <div class="disc">
+        <div class="shot"><img src="img/disc.webp" width="1248" height="930" loading="lazy" alt="The disc panel, listing the tracks on a MiniDisc"></div>
+        <h3>Manage the disc</h3>
+        <p>Rename, move, group and delete tracks, or erase the whole disc. A lot quicker than doing it on the player.</p>
+      </div>
+      <div class="progress">
+        <div>
+          <h3>See how the transfer is going</h3>
+          <p>There’s progress for the current track and for the whole batch. If something fails, the history panel shows the actual error.</p>
+        </div>
+        <div class="shot"><img src="img/progress.webp" width="790" height="160" loading="lazy" alt="Track progress at 99 percent, batch progress at 7 of 10"></div>
+      </div>
+    </section>
+
+    <section class="wrap modes">
+      <div>
+        <h2>Recording modes</h2>
+        <p>SP is encoded by the recorder itself. LP2, LP4, Hi-SP and Hi-LP are all encoded on your computer first.</p>
+      </div>
+      <div class="table">
+        <table>
+          <thead>
+            <tr><th scope="col">Mode</th><th scope="col">NetMD</th><th scope="col">Hi-MD (direct USB)</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">SP stereo</th><td class="yes"><svg class="icon" viewBox="0 0 448 512" aria-hidden="true"><use href="#check"/></svg><span class="sr">Yes</span></td><td class="no">–<span class="sr">No</span></td></tr>
+            <tr><th scope="row">SP mono</th><td>Some Sony and Aiwa portables</td><td class="no">–<span class="sr">No</span></td></tr>
+            <tr><th scope="row">LP2</th><td>132 or 105 kbps</td><td>132 kbps</td></tr>
+            <tr><th scope="row">LP4</th><td>66 kbps</td><td>66 kbps</td></tr>
+            <tr><th scope="row">Hi-SP</th><td class="no">–<span class="sr">No</span></td><td>256 kbps</td></tr>
+            <tr><th scope="row">Hi-LP</th><td class="no">–<span class="sr">No</span></td><td>64 kbps</td></tr>
+            <tr><th scope="row">PCM and MP3</th><td class="no">–<span class="sr">No</span></td><td class="yes"><svg class="icon" viewBox="0 0 448 512" aria-hidden="true"><use href="#check"/></svg><span class="sr">Yes</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="wrap more" aria-label="More features">
+      <div>
+        <h3><svg class="icon" viewBox="0 0 512 512" aria-hidden="true"><use href="#music"/></svg>Gapless LP2 and LP4</h3>
+        <p>For live albums and mixes. Gapless SP works on the MZ-N910 too, but it’s experimental.</p>
+      </div>
+      <div>
+        <h3><svg class="icon" viewBox="0 0 512 512" aria-hidden="true"><use href="#download"/></svg>Copy tracks back</h3>
+        <p>If you have an MZ-RH1 or a Hi-MD device, you can save tracks to your computer as FLAC, WAV, MP3 or the original ATRAC.</p>
+      </div>
+      <div>
+        <h3><svg class="icon" viewBox="0 0 512 512" aria-hidden="true"><use href="#list-ol"/></svg>Track lists</h3>
+        <p>Import or export the track list, handy if you have a whole disc to name.</p>
+      </div>
+    </section>
+
+    <section class="wrap download" id="download">
+      <h2>Download</h2>
+      <p>The latest version is <span data-version>2.0.0-alpha.4</span>. <span data-alpha-note>It’s still an alpha, so expect a few bugs. </span>If you’d rather stick with the old one, <a href="https://github.com/gavinbenda/platinum-md/releases/tag/v1.2.1">v1.2.1 is still available</a>. Also, these devices are 20-odd years old and can be a bit finicky. Sometimes you just have to unplug it and plug it back in.</p>
+      <div class="systems">
+        <div>
+          <h3><svg class="icon" viewBox="0 0 384 512" aria-hidden="true"><use href="#apple"/></svg>Mac</h3>
+          <p>Needs macOS 13 or later.</p>
+          <a class="pill" data-file="mac-arm" href="https://github.com/gavinbenda/platinum-md/releases/download/v2.0.0-alpha.4/Platinum-MD-2.0.0-alpha.4-mac-apple-silicon.dmg">Apple silicon</a><a class="pill" data-file="mac-intel" href="https://github.com/gavinbenda/platinum-md/releases/download/v2.0.0-alpha.4/Platinum-MD-2.0.0-alpha.4-mac-intel.dmg">Intel</a>
+        </div>
+        <div>
+          <h3><svg class="icon" viewBox="0 0 448 512" aria-hidden="true"><use href="#windows"/></svg>Windows</h3>
+          <p>You’ll need to install the WinUSB driver using <a href="https://zadig.akeo.ie/">Zadig</a> first.</p>
+          <a class="pill" data-file="windows" href="https://github.com/gavinbenda/platinum-md/releases/download/v2.0.0-alpha.4/Platinum-MD-2.0.0-alpha.4-windows-setup.exe">Setup .exe</a>
+        </div>
+        <div>
+          <h3><svg class="icon" viewBox="0 0 448 512" aria-hidden="true"><use href="#linux"/></svg>Linux</h3>
+          <p>You may need a udev rule to give your user access to the device.</p>
+          <a class="pill" data-file="appimage" href="https://github.com/gavinbenda/platinum-md/releases/download/v2.0.0-alpha.4/Platinum-MD-2.0.0-alpha.4-linux.AppImage">AppImage</a><a class="pill" data-file="deb" href="https://github.com/gavinbenda/platinum-md/releases/download/v2.0.0-alpha.4/Platinum-MD-2.0.0-alpha.4-linux.deb">.deb</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <ul>
+        <li><a href="https://github.com/gavinbenda/platinum-md"><svg class="icon" viewBox="0 0 496 512" aria-hidden="true"><use href="#github"/></svg>Source code</a></li>
+        <li><a href="https://github.com/gavinbenda/platinum-md/issues"><svg class="icon" viewBox="0 0 512 512" aria-hidden="true"><use href="#bug"/></svg>Report a bug</a></li>
+        <li><a href="https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&amp;hosted_button_id=XVS44CZYFPCJJ"><svg class="icon" viewBox="0 0 512 512" aria-hidden="true"><use href="#mug-hot"/></svg>Donate</a></li>
+      </ul>
+      <p>Thanks to everyone whose work this relies on: <a href="https://github.com/vuori/linux-minidisc">linux-minidisc</a>, <a href="https://github.com/cybercase/netmd-js">netmd-js</a> (Stefano Brilli and asivery), <a href="https://github.com/asivery/himd-js">himd-js</a> and <a href="https://github.com/asivery/netmd-exploits">netmd-exploits</a> (asivery), <a href="https://github.com/dcherednik/atracdenc">atracdenc</a> (dcherednik), <a href="https://github.com/kai-h/atrac-encoder">atrac-encoder</a> (kai-h), and all the <a href="https://github.com/gavinbenda/platinum-md/graphs/contributors">contributors on GitHub</a>.</p>
+      <p>Not affiliated with Sony. MiniDisc, NetMD and Hi-MD are Sony trademarks.</p>
+    </div>
+  </footer>
+</body>
+</html>
