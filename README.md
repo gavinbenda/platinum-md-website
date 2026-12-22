@@ -31,6 +31,6 @@ The page asks GitHub for the newest release when it loads, so there's no need to
 
 ## App pictures
 
-The app pictures in `site/img` (`app`, `files`, `disc`, `progress` and `og.png`) are redrawn from the app's code. They should be swapped for real screenshots.
+The app pictures in `site/img` (`app`, `files`, `disc` and `og.png`) are redrawn from the app's code. They should be swapped for real screenshots.
 
 The background at the top (the `hero` files, `hero-phone` for phones) is rendered in Blender from `scripts/hero-background.py`, then `scripts/hero-grade.py` adds the gradient and glow.
