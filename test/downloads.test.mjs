@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
-import { INSTALLERS, compareVersions, latestDownloads, versionOf } from '../site/downloads.js'
+import { INSTALLERS, compareVersions, latestDownloads, stageOf, versionOf } from '../site/downloads.js'
 
 const release = (tag, options = {}) => ({
   tag_name: tag,
@@ -9,7 +9,7 @@ const release = (tag, options = {}) => ({
   draft: false,
   assets: Object.entries(INSTALLERS)
     .filter(([key]) => !(options.missing || []).includes(key))
-    .flatMap(([, ending]) => ['.sig', ''].map(extra => ({ name: tag + ending + extra, browser_download_url: tag + ending + extra }))),
+    .flatMap(([, ending]) => ['.sig', ''].map(extra => ({ name: tag + ending + extra, browser_download_url: '/releases/download/' + tag + '/' + tag + ending + extra }))),
   ...options
 })
 
@@ -19,30 +19,36 @@ test('versions sort properly, alpha.10 after alpha.2', () => {
 })
 
 test('picks the newest v2 alpha over stable v1, and skips drafts', () => {
-  const { links, alpha } = latestDownloads([
+  const { links, stage } = latestDownloads([
     release('v1.2.1'), release('v2.0.0-alpha.9'), release('v2.0.0-alpha.10'), release('v2.0.0-alpha.11', { draft: true })
   ])
-  assert.equal(links['mac-arm'], 'v2.0.0-alpha.10-mac-apple-silicon.dmg')
-  assert.equal(links.appimage, 'v2.0.0-alpha.10-linux.AppImage')
+  assert.equal(links['mac-arm'].split('/').pop(), 'v2.0.0-alpha.10-mac-apple-silicon.dmg')
+  assert.equal(links.appimage.split('/').pop(), 'v2.0.0-alpha.10-linux.AppImage')
   assert.equal(Object.keys(links).length, 5)
-  assert.equal(alpha, true)
+  assert.equal(stage, 'an alpha')
 })
 
 test('sticks to stable once there is a stable v2', () => {
-  const { links, alpha } = latestDownloads([release('v2.1.0-alpha.1'), release('v2.0.0')])
-  assert.equal(links.windows, 'v2.0.0-windows-setup.exe')
-  assert.equal(alpha, false)
+  const { links, stage } = latestDownloads([release('v2.1.0-alpha.1'), release('v2.0.0')])
+  assert.equal(links.windows.split('/').pop(), 'v2.0.0-windows-setup.exe')
+  assert.equal(stage, '')
 })
 
 test('uses the previous release for an installer the newest one is missing', () => {
   const { links } = latestDownloads([release('v2.0.0-alpha.5', { missing: ['windows'] }), release('v2.0.0-alpha.4')])
-  assert.equal(links.windows, 'v2.0.0-alpha.4-windows-setup.exe')
-  assert.equal(links.deb, 'v2.0.0-alpha.5-linux.deb')
+  assert.equal(links.windows.split('/').pop(), 'v2.0.0-alpha.4-windows-setup.exe')
+  assert.equal(links.deb.split('/').pop(), 'v2.0.0-alpha.5-linux.deb')
 })
 
 test('ignores odd tags and an empty list', () => {
   assert.deepEqual(latestDownloads([release('nightly')]).links, {})
   assert.deepEqual(latestDownloads([]).links, {})
+})
+
+test('the note follows alpha, beta and stable, even if GitHub has a beta as a full release', () => {
+  assert.equal(latestDownloads([release('v2.0.0-beta.1', { prerelease: false }), release('v2.0.0-alpha.4')]).stage, 'a beta')
+  assert.equal(stageOf('2.0.0-rc.1'), 'a release candidate')
+  assert.equal(stageOf('2.0.0'), '')
 })
 
 test('reads the version out of a download link', () => {

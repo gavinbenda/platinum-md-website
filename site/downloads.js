@@ -48,6 +48,13 @@ export function versionOf (url) {
   return /\/download\/v?([^/]+)\//.exec(url)[1]
 }
 
+// 'an alpha', 'a beta' and so on, for the note in the download section. Empty once it's stable.
+export function stageOf (version) {
+  const pre = parse(version).pre
+  if (!pre.length) { return '' }
+  return { alpha: 'an alpha', beta: 'a beta', rc: 'a release candidate' }[pre[0].toLowerCase()] || 'a test version'
+}
+
 // Newest v2 or later release for each installer. Once there's a stable one,
 // alphas and betas are ignored. Going installer by installer means a release
 // that's missing a file (or still uploading) doesn't break that download.
@@ -69,7 +76,8 @@ export function latestDownloads (releases) {
       }
     }
   }
-  return { links, alpha: !stable.length }
+  const newest = Object.values(links).map(versionOf).sort(compareVersions).pop()
+  return { links, newest, stage: newest ? stageOf(newest) : '' }
 }
 
 export async function fetchDownloads () {
@@ -79,18 +87,20 @@ export async function fetchDownloads () {
 }
 
 if (typeof document !== 'undefined') {
-  fetchDownloads().then(({ links, alpha }) => {
+  fetchDownloads().then(({ links, newest, stage }) => {
     for (const link of document.querySelectorAll('[data-file]')) {
       if (links[link.dataset.file]) { link.href = links[link.dataset.file] }
     }
     // Under the main button, show the version that button downloads. Elsewhere, the newest one.
-    const newest = Object.values(links).map(versionOf).sort(compareVersions).pop()
     const button = [...document.querySelectorAll('.main[data-file]')].find(b => b.offsetParent)
     for (const span of document.querySelectorAll('[data-version]')) {
       const version = span.dataset.version === 'button' && button ? versionOf(button.href) : newest
       if (version) { span.textContent = version }
     }
-    document.querySelector('[data-alpha-note]').hidden = !alpha
+    if (newest) {
+      document.querySelector('[data-stage-note]').hidden = !stage
+      document.querySelector('[data-stage]').textContent = stage
+    }
   }).catch((error) => {
     console.warn('Could not check for a newer release, using the built-in links.', error)
   })
